@@ -1,0 +1,445 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Counterexamples to Schreyer, Paulin and Trutschnig's upper bound for extreme-value copulas},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Kendall tau and Spearman rho; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Counterexamples to Schreyer, Paulin and Trutschnig's upper bound for extreme-value copulas}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{20 December 2026\\\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang. CC BY 4.0.}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We refute the upper bound in Schreyer, Paulin and Trutschnig's
+conjecture (C2) \cite[\S6, p.~18]{spt} (arXiv:1502.04620v2, 2017)
+by constructing symmetric extreme-value copulas, complementing Mroz and
+Trutschnig's sharp lower bound \cite[Theorem~3.3]{mt} (2018).
+At Kendall's $\tau=t$, the supremum of Spearman's $\rho$ exceeds
+$3t/2$ by $3t^2/16-3t^2/(4\log(1/t))+o(t^2/\log(1/t))$ as $t\downarrow0$.
+The same expansion holds for symmetric analytic Pickands functions.
+An explicit family gives $\rho>3t/2$ throughout $0<t\le334/9065$.
+\end{abstract}
+
+\section{The upper boundary}
+How far can Spearman's $\rho$ exceed $3\tau/2$ for extreme-value copulas?
+Near independence the second term in the maximum excess measures
+the cost of returning to one at both endpoints of the Pickands function.
+
+A copula $C$ is the distribution function of a pair $(U,V)$ with
+uniform margins on $[0,1]$. It is exchangeable if $C(u,v)=C(v,u)$,
+and of extreme-value type if $C(u^r,v^r)=C(u,v)^r$ for $r>0$.
+With $(U',V')$ an independent copy, put
+\[
+ \tau=\mathbb E\,\operatorname{sgn}((U-U')(V-V')),\qquad
+ \rho=12\mathbb E[UV]-3.
+\]
+For the class $\mathcal C_{\rm ev}$ of extreme-value copulas,
+\cite[\S6, p.~18]{spt} states \lq\lq(C2) Conjectured inequality for
+$A\in\mathcal C_{\rm ev}$: $L_{\rm ev}(\tau)\le\rho\le R_{\rm ev}(\tau)$'',
+with bounds
+\begin{equation}\label{bounds}
+ \frac{3\tau}{2+\tau}\leq\rho\leq R_{\rm ev}(\tau),
+ \qquad R_{\rm ev}(t)=\frac{3t}{2+t^3}-\frac{(1-t)^2t^4}{3}.
+\end{equation}
+Trutschnig, Schreyer and Fern\'andez-S\'anchez
+\cite[Remark~1, (14), p.~8]{tsf} also conjectured \eqref{bounds}.
+Mroz and Trutschnig \cite[Theorem~3.3, p.~6]{mt} proved the lower
+bound with equality attainable at each $t\in[0,1]$.
+
+We use the Pickands representation \cite[(3), pp.~2--3]{mt}.
+For $x,y>0$ one has
+\[
+ C(e^{-x},e^{-y})=\exp\bigl(-(x+y)A(x/(x+y))\bigr),
+\]
+where $A$ ranges over convex functions on $[0,1]$ satisfying
+$\max(x,1-x)\le A(x)\le1$. Symmetry of $A$ is equivalent to
+exchangeability.
+
+\begin{theorem}\label{sharp}
+For $0<t\le1$ let $S(t)$ be the supremum of Spearman's $\rho$ over
+bivariate extreme-value copulas with Kendall's $\tau=t$.
+Then $S(t)\le3t/2+3t^2/16$. As $t\downarrow0$,
+\begin{equation}\label{exp}
+ S(t)=\frac32t+\frac3{16}t^2-\left(\frac34+o(1)\right)
+                    \frac{t^2}{\log(1/t)} .
+\end{equation}
+The expansion holds also for the supremum over symmetric analytic Pickands functions.
+\end{theorem}
+
+\section{The cost of the endpoint conditions}
+Write $w(x)=x(1-x)$, $g=-\log A$, $m=\int g$ and
+$E=\int w(g')^2$. Unmarked integrals are over $[0,1]$ with respect to
+Lebesgue measure. The secant slopes of $A$ lie in $[-1,1]$, so $g$
+is Lipschitz and vanishes at both endpoints. The rank formulas
+\cite[p.~3]{mt} give
+\begin{equation}\label{energy}
+ t=\int\frac wA\,dA'_+=2m+E,\qquad
+ \rho=12\int(1+A)^{-2}-3=3\int(2z+z^2),\quad z=\tanh(g/2).
+\end{equation}
+Indeed, Stieltjes integration by parts against the absolutely
+continuous function $w/A$ gives $\int w'g'+E=2m+E$.
+The boundary terms vanish since $w$ and $g$ vanish there.
+This includes all jumps of the right derivative $A'_+$.
+
+For any Lipschitz $h$ write $V(h)=\int(h-\int h)^2$. We will use
+\begin{equation}\label{var}
+ V(h)=\int_{0<x<y<1}(h(y)-h(x))^2\,dx\,dy\le\tfrac12\int w(h')^2.
+\end{equation}
+Indeed, bound the squared difference by $(y-x)\int_x^y(h')^2$
+and integrate $y-x$ over $0<x<u<y<1$ to obtain $w(u)/2$.
+
+\begin{proof}[Proof of Theorem~\ref{sharp}]
+Since $0\le z\le g/2$ and $m\le t/2$, the deficit satisfies
+\begin{equation}\label{def}
+ D:=\frac32t+\frac3{16}t^2-\rho
+ \ \ge\ \frac32 E-\frac34 V(g)\ \ge\ \frac98 E.
+\end{equation}
+This proves the global estimate. For small $t$, put $L=\log(1/t)$.
+It suffices to sharpen \eqref{def} when $E\le t^2/L$, since otherwise
+the last bound already exceeds the required leading deficit.
+
+\paragraph{A lower bound for the deficit.}
+Let $\delta=t/L$, $I=[\delta,1-\delta]$, and let $h$ equal $\log w$
+on $I$, extended constantly to the left and right. Then
+\[
+ H=\int w(h')^2=\int_I(1/w-4)=2L+O(\log L),\qquad
+ B=\int wh'g'=\int_I w'g'=2m+O(\delta)=t+o(t).
+\]
+Here $|g'|\le2$ controls the discarded intervals, uniformly in $A$.
+Also $V(h)\le\int(\log w)^2<\infty$. Put $b=B/H$ and $q=g-bh$.
+Orthogonality gives
+\[
+ E=B^2/H+E_q,\qquad E_q=\int w(q')^2.
+\]
+Using $(u+v)^2\le2u^2+2v^2$ on the centered functions and \eqref{var}
+gives $V(g)\le E_q+O(t^2/L^2)$. Thus
+\[
+ D\ge\frac{3B^2}{2H}+\frac34 E_q-O(t^2/L^2)
+ \ge\left(\frac34-o(1)\right)t^2/L.
+\]
+
+\paragraph{Attaining the asymptotic bound.}
+For $a>0$ small take
+\[
+ f=a\log(1+w/a),\qquad A_a=1-f,\qquad \ell=\log(1/a).
+\]
+The function $f$ is symmetric, analytic and concave, with $0\le f\le
+w\le\min(x,1-x)$, so $A_a$ is admissible. Here $g=f+O(a^2\ell^2)$
+uniformly. Since $f=a\ell+a\log(w+a)$ and $|\log(w+a)|\le|\log w|$
+for $a<1/2$, we have $m=a\ell+O(a)$ and $V(g)=O(a^2)$. Moreover
+\[
+ E=(1+O(a\ell))a^2\int\frac{w(w')^2}{(a+w)^2}
+   =a^2(2\ell+O(1)).
+\]
+Indeed $(w')^2=1-4w$, and replacing $w/(a+w)^2$ by $1/(a+w)$
+costs at most $\int a/(a+w)^2=O(1)$, since $w\ge x/2$ on the left
+half. There $1/(a+w)-1/(a+x)$ is bounded by $2$.
+Reflection gives the stated estimate.
+
+Now $t\sim2a\ell$, so $L\sim\ell$ and $E\sim t^2/(2L)$.
+Taylor expansion in \eqref{energy} gives
+$\rho=3m+\tfrac34(m^2+V(g))+O(t^3)$ since $\|g\|_\infty=O(t)$.
+As $m=(t-E)/2$, this yields $D=\tfrac32E+o(t^2/L)$.
+The parameter $t(a)$ is continuous by \eqref{energy}, extends to zero
+at $a=0$ and is positive for $a>0$. Thus every sufficiently small $t$
+occurs, with $a\to0$ by positivity on compact subintervals away from
+zero. This proves \eqref{exp}.
+\end{proof}
+
+\section{A rational family on an explicit interval}
+\begin{theorem}\label{main}
+For every $0<t\leq334/9065$ there is an exchangeable extreme-value
+copula with $\tau=t$ and $\rho>3t/2$. At $t=334/9065$ one such copula has
+\[
+ \rho=\frac{2143595}{38780379},\qquad
+ \rho-\frac32\tau=\frac{2718796}{351544135635}.
+\]
+\end{theorem}
+
+\paragraph{Exponential minima.}
+Take eight independent unit exponential clocks $E_1,\ldots,E_8$.
+Let $a=(595,116,24,6,4,5)/750$ and $b_i=a_{7-i}$ for $1\le i\le6$.
+For $0\le s\le1$ define the rate vectors
+\[
+ \alpha=(s a_1,\ldots,s a_6,1-s,0),\qquad
+ \beta=(s b_1,\ldots,s b_6,0,1-s).
+\]
+Set $X=\min_i E_i/\alpha_i$ and $Y=\min_i E_i/\beta_i$, interpreting
+division by zero as $+\infty$. For $x,y\ge0$, independence gives
+\[
+ \Pr(X\ge x,Y\ge y)=e^{-L_s(x,y)},\qquad
+ L_s(x,y)=\sum_{i=1}^8\max(\alpha_i x,\beta_i y).
+\]
+Both rate vectors sum to one, so $X,Y$ have standard exponential margins.
+Thus $U=e^{-X},V=e^{-Y}$ have uniform margins and their copula satisfies
+$C_s(u,v)=\exp[-L_s(-\log u,-\log v)]$ for $0<u,v\le1$.
+Homogeneity gives max-stability, also on the axes where $C_s=0$.
+Swapping the rate vectors permutes the clocks, proving exchangeability.
+
+Write $A_s(x)=L_s(x,1-x)=1-s f(x)$ on $[0,1]$, where
+$f(x)=1-\sum_{i=1}^6\max(a_i x,b_i(1-x))$. This symmetric polygonal
+function has interior knots $x_i=b_i/(a_i+b_i)$. Put $x_0=0,x_7=1$,
+$f_i=f(x_i)$ and $c_i=a_i b_i/(a_i+b_i)$ for $1\le i\le6$, with
+$f_0=f_7=0$. Substitution gives
+\[
+\begin{array}{c|ccc}
+ i&1&2&3\\ \hline
+ x_i&1/120&1/30&1/5\\
+ f_i&1/120&1/75&1/50\\
+ c_i&119/18000&29/5625&4/625
+\end{array}
+\qquad
+\begin{aligned}
+ x_{7-i}&=1-x_i,\\
+ f_{7-i}&=f_i,\\
+ c_{7-i}&=c_i.
+\end{aligned}
+\]
+
+For $u,v>0$ the product $C_s(u,v)=\prod_i\min(u^{\alpha_i},v^{\beta_i})$
+specializes Liebscher's construction \cite{lie} to powers and minima.
+Mai and Scherer \cite{ms} studied the two-factor case and its geometric
+means for discrete dependence measures. Arbel, Crispino and Girard
+\cite[(17), p.~8, and Proposition~7, p.~11]{acg} give the general product
+and closed forms for both ranks. We derive the sums in knot coordinates,
+including zero rates. Under $E_i\mapsto1/E_i$ the common winner formula
+is the max-linear concurrence identity
+\cite[Theorem~4 and Example~2, (16)--(17), pp.~6--7]{drs}.
+
+\paragraph{Kendall's tau.}
+Pair each $E_i$ with its counterpart $E_i'$ in an independent copy.
+The smaller time $M_i=\min(E_i,E_i')$ has rate two. Its label, indicating
+which copy wins, is a fair coin independent of $M_i$ by symmetry.
+The eight pairs are independent. Given all $M_i$, the winning indices of
+$\min_i M_i/\alpha_i$ and $\min_i M_i/\beta_i$ are determined and almost
+surely unique. If they differ, the two labels agree with probability one
+half, so the conditional expected sign is zero. If the indices agree,
+the same copy has both smaller minima and hence both larger uniform
+coordinates. The sign is then $+1$.
+
+Thus $\tau_s$ is the probability that the same index wins twice.
+For $s>0$ only $i\le6$ can do so. Given $M_i=m$, every other $M_j$
+must exceed $m\max(\alpha_j/\alpha_i,\beta_j/\beta_i)$.
+Including the density $2e^{-2m}$ accounts for the $i$th term in $L_s$,
+so the probability for index $i$ equals
+\[
+ \int_0^\infty 2e^{-2mL_s(1/\alpha_i,1/\beta_i)}\,dm
+   =\frac{1}{L_s(1/\alpha_i,1/\beta_i)}
+   =\frac{s c_i}{1-s f_i}.
+\]
+The last equality uses $(1/a_i,1/b_i)=(x_i,1-x_i)/c_i$.
+Summing disjoint events gives
+\begin{equation}\label{tau}
+ \tau_s=\sum_{i=1}^6\frac{s c_i}{1-s f_i}.
+\end{equation}
+This also holds at $s=0$, where the coordinates are independent.
+
+\paragraph{Spearman's rho.}
+Integrating $C_s$ over the unit square gives
+$\mathbb E[(1-U)(1-V)]=\mathbb E[UV]$ by the uniform margins.
+Set $u=e^{-rx}$ and $v=e^{-r(1-x)}$ for $r>0$ and $0<x<1$.
+The absolute Jacobian is $r e^{-r}$, so
+\[
+ \mathbb E[UV]=
+ \int_0^1\!\int_0^\infty r e^{-r(1+A_s(x))}\,dr\,dx
+ =\int_0^1\frac{dx}{(2-s f(x))^2}.
+\]
+On an interval of length $h$, the integral of the inverse square of a
+positive affine function with endpoint values $p,q$ is $h/(pq)$,
+by direct integration (also for $p=q$). Consequently
+\begin{equation}\label{rho}
+ \rho_s=12\sum_{i=0}^6
+ \frac{x_{i+1}-x_i}{(2-s f_i)(2-s f_{i+1})}-3.
+\end{equation}
+As in \cite[(5), p.~3]{mt}, the factor $12$ multiplies every interval
+integral. In \cite[Proposition~7, p.~11]{acg} (arXiv:1902.00791v2)
+the interior sum for $\rho$ also needs this factor, absent in the display.
+Indeed, between consecutive finite ratios $r_k<r_{k+1}$ of the first
+rate to the second, put $x=1/(1+r)$. Then
+$1+A_s(x)=(2-\bar p_k+(1+\bar q_k)r)/(1+r)$,
+where $\bar p_k,\bar q_k$ sum the respective rates up to $k$ in
+increasing ratio order. Thus integrating $(1+A_s)^{-2}|dx|$ gives
+precisely their summand before multiplication by $12$.
+
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+At $s=1$, equations \eqref{tau} and \eqref{rho} give the stated fractions.
+For the whole interval, collecting the symmetric terms gives
+\[
+ \tau_s=\frac{s(81750-2273s+15s^2)}{5(120-s)(75-s)(50-s)},\qquad
+ \rho_s=\frac{3s(6540000-109800s+586s^2-s^3)}{(240-s)(150-s)(100-s)^2}.
+\]
+Let $D(s)$ be the product of the two displayed denominators.
+Expansion gives $2D(s)(\rho_s-3\tau_s/2)=3s^2 P(s)$, where
+\[
+\begin{aligned}
+P(s)={}&5355000000-1519800000s+47799500s^2\\
+      &{}-561620s^3+2813s^4-5s^5.
+\end{aligned}
+\]
+For $0\le s\le1$ the three negative terms have combined magnitude
+less than $1521000000$, so $P(s)>0$. Since $D(s)>0$, the difference
+is positive for $s>0$. Each summand in \eqref{tau} is continuous and
+strictly increasing from zero, so $\tau_s$ covers the claimed interval.
+\end{proof}
+
+\section{Smooth examples and equality at interior points}
+The upper Hutchinson--Lai inequality in \cite[(1), p.~1]{mt} is
+$\rho\le\min(3t/2,2t-t^2)$. Its assertion for extreme-value copulas
+in \cite[(13), pp.~7--8]{tsf} fails by Theorem~\ref{main}.
+Mroz and Trutschnig \cite[p.~2]{mt} questioned a compactness step in
+H\"urlimann's argument \cite{hur}, as did Trutschnig
+\cite[p.~43, (4.10)--(4.11)]{tr}.
+We can also prescribe the correlation exactly on the disputed line.
+
+\begin{corollary}\label{smooth}
+For every $0<t\le334/9065$ there are symmetric polynomial Pickands
+functions whose extreme-value copulas have Kendall's $\tau=t$ and
+Spearman's $\rho$ respectively greater than $3t/2$, equal to $3t/2$
+and equal to $3t/(2+t^3)-(1-t)^2t^4/3$.
+\end{corollary}
+\begin{proof}
+Compare the example of Theorem~\ref{main} with the piecewise linear
+function joining $(0,1)$ to $(1/2,1/(1+t))$ and then to $(1,1)$.
+This symmetric triangle has
+$\tau=t$ and $\rho=3t/(2+t)$ by \eqref{energy}, strictly below
+$R_{\rm ev}(t)$. Indeed the difference between the two fractions in
+\eqref{bounds} is $3t^2(1-t^2)/((2+t^3)(2+t))>t^2/4$ in this range,
+whereas the subtracted term is at most $t^4/3$.
+
+For each of the two functions first mix in a sufficiently small
+positive proportion of $M(x)=\max(x,1-x)$. This lowers the function
+pointwise, strictly at some point since $t<1$. Hence $\tau$ strictly
+increases by Kamnitui, Genest, Jaworski and Trutschnig
+\cite[Lemma~3]{kgjt} (see also \cite[Lemma~3.1, p.~8]{kgt}),
+reproduced in \cite[Lemma~5.1, pp.~7--8]{mt}.
+Continuity \cite[p.~6]{mt} preserves the strict comparisons for $\rho$.
+Approximate both mixtures by their Bernstein polynomials of degree $n$.
+These preserve symmetry and the bounds by reflection and affine
+reproduction, and preserve convexity because their second derivatives
+are nonnegative combinations of second differences. Uniform convergence
+follows by averaging at a binomial proportion of mean $x$ and variance
+$w(x)/n$, using the Lipschitz bound.
+
+For a polynomial $P$ so obtained, the function $1-r(1-P)$ has
+$\tau$ increasing continuously and strictly from zero to $\tau(P)>t$
+as $r$ goes from zero to one, by \eqref{energy}. Hence a unique scaling
+gives $t$. As the mixing proportions decrease to zero and the degrees
+increase sufficiently, these scalings tend to one by continuity and
+uniqueness at the original functions. Thus the scaled polynomials
+still straddle both levels.
+
+Finally take the convex segment between the two unscaled polynomials.
+If $\tau$ falls below $t$ along this segment, mix each member with
+a fixed symmetric Bernstein approximation of $M$ of the same degree
+until $\tau=t$. Indeed this approximation lies below both polynomials
+by positivity, and has $\tau>t$ for large $n$. Where $\tau\ge t$ use
+the previous scaling. Strict monotonicity and continuity give a
+continuous path at level $t$ (both adjustments vanish at equality).
+The intermediate value theorem for $\rho$ proves the claim.
+\end{proof}
+
+Thus the upper line can be attained away from the two endpoints
+mentioned in \cite[Remark~1]{tsf}. Theorem~\ref{sharp} gives $\rho\le 2t-t^2$ for $0\le t\le8/19$,
+since $t/2-19t^2/16\ge0$ there. The exact upper boundary away from
+independence remains undetermined here. The classes in (C1) and (C3) of \cite[p.~18]{spt}
+have different proposed bounds.
+
+\paragraph{Formal scope.}
+The Lean theorem
+\href{https://github.com/the-omega-institute/trureturing/blob/806bbaa02ba8a926d25aee810c677646f47e5e3d/D5/S3/Analytic/Probability/ExtremeValueCopula/SchreyerPaulinTrutschnigC2.lean}{\texttt{C2Kendall.result}}
+negates the universal upper inequality in \eqref{bounds}.
+Its proof constructs the six-clock law and establishes max-stability,
+uniform margins, both correlations and the
+strict violation at $s=1$. The symmetry argument and the extension to
+every $0<s<1$, Theorem~\ref{sharp} and Corollary~\ref{smooth} have
+written proofs. The accompanying arithmetic script checks the knot
+values, rational identities and endpoint fractions.
+
+\clearpage
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{6pt}
+\bibitem{spt}
+M. Schreyer, R. Paulin and W. Trutschnig,
+\emph{On the exact region determined by Kendall's tau and Spearman's rho},
+J. R. Stat. Soc. Ser. B \textbf{79} (2017), 613--633.
+\href{https://doi.org/10.1111/rssb.12181}{doi:10.1111/rssb.12181}.
+Page references follow \href{https://arxiv.org/pdf/1502.04620v2}{arXiv:1502.04620v2}.
+
+\bibitem{mt}
+T. Mroz and W. Trutschnig,
+\emph{A sharp inequality for Kendall's $\tau$ and Spearman's $\rho$ of
+extreme-value copulas}, Depend. Model. \textbf{6} (2018), 369--376.
+\href{https://doi.org/10.1515/demo-2018-0021}{doi:10.1515/demo-2018-0021}.
+Page references follow \href{https://arxiv.org/pdf/1811.02256v1}{arXiv:1811.02256v1}.
+\bibitem{tsf}
+W. Trutschnig, M. Schreyer and J. Fern\'andez-S\'anchez,
+\emph{Mass distributions of two-dimensional extreme-value copulas and related results},
+Extremes \textbf{19} (2016), 405--427.
+\href{https://doi.org/10.1007/s10687-016-0249-1}{doi:10.1007/s10687-016-0249-1}.
+Page references follow the \href{https://www.trutschnig.net/p23.pdf}{author manuscript}.
+
+\bibitem{tr}
+W. Trutschnig, \emph{Abh\"angigkeitsmodellierung},
+Salzburg, \href{https://www.trutschnig.net/DeMo_intro.pdf}{lecture notes},
+October 2022.
+
+\bibitem{drs}
+C. Dombry, M. Ribatet and S. Stoev,
+\emph{Probabilities of concurrent extremes} (2015).
+\href{https://arxiv.org/pdf/1503.05748v1}{arXiv:1503.05748v1}.
+
+\bibitem{acg}
+J. Arbel, M. Crispino and S. Girard,
+\emph{Dependence properties and Bayesian inference for asymmetric multivariate
+copulas} (2019).
+\href{https://arxiv.org/pdf/1902.00791v2}{arXiv:1902.00791v2}.
+
+\bibitem{lie}
+E. Liebscher, \emph{Construction of asymmetric multivariate copulas},
+J. Multivariate Anal. \textbf{99} (2008), 2234--2250.
+\href{https://doi.org/10.1016/j.jmva.2008.02.025}{doi:10.1016/j.jmva.2008.02.025}.
+
+\bibitem{ms}
+J. F. Mai and M. Scherer,
+\emph{Bivariate extreme-value copulas with discrete Pickands dependence measure},
+Extremes \textbf{14} (2011), 311--324.
+\href{https://doi.org/10.1007/s10687-010-0112-8}{doi:10.1007/s10687-010-0112-8}.
+
+\bibitem{hur}
+W. H\"urlimann, \emph{Hutchinson-Lai's conjecture for bivariate extreme value copulas},
+Statist. Probab. Lett. \textbf{61} (2003), 191--198.
+\href{https://doi.org/10.1016/S0167-7152(02)00349-8}{doi:10.1016/S0167-7152(02)00349-8}.
+
+\bibitem{kgjt}
+N. Kamnitui, C. Genest, P. Jaworski and W. Trutschnig,
+\emph{On the size of the class of bivariate extreme-value copulas with
+a fixed value of Spearman's rho or Kendall's tau},
+J. Math. Anal. Appl. \textbf{472} (2019), 920--936.
+\href{https://doi.org/10.1016/j.jmaa.2018.11.057}{doi:10.1016/j.jmaa.2018.11.057}.
+\href{https://www.trutschnig.net/p29.pdf}{Author manuscript}, Lemma~3 and Appendix~B.
+
+\bibitem{kgt}
+N. Kamnitui, C. Genest and W. Trutschnig,
+\emph{On all Pickands Dependence Functions whose corresponding
+Extreme-Value-Copulas have Spearman $\rho$ (Kendall $\tau$) identical
+to some value $v\in[0,1]$} (2018).
+\href{https://arxiv.org/pdf/1801.07665v1}{arXiv:1801.07665v1}.
+\end{thebibliography}
+
+\end{document}
