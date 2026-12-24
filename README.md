@@ -5,13 +5,15 @@
 We refute the upper bound in Schreyer, Paulin and Trutschnig's conjecture (C2) (arXiv:1502.04620v2, Section 6, p. 18, 2017) by constructing symmetric extreme-value copulas, complementing Mroz and Trutschnig's sharp lower bound (2018, Theorem 3.3). At Kendall's τ = t, the supremum of Spearman's ρ exceeds 3t/2 by 3t²/16 − 3t²/(4 log(1/t)) + o(t²/log(1/t)) as t decreases to zero. The same expansion holds for symmetric analytic Pickands functions. An explicit family gives ρ > 3t/2 throughout 0 < t ≤ 334/9065.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25600983](https://doi.org/10.5281/zenodo.25600983)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25600982](https://doi.org/10.5281/zenodo.25600982)
 - License: CC-BY-4.0
 - Version: 1
 - Mathesis record: [schreyer-paulin-trutschnig-c2](https://mathesis-omega-research.apps.chrono-ai.fun/papers/schreyer-paulin-trutschnig-c2?version=1)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Counterexamples to Schreyer, Paulin and Trutschnig's upper bound for extreme-value copulas. Mathesis, version 1. https://mathesis-omega-research.apps.chrono-ai.fun/papers/schreyer-paulin-trutschnig-c2?version=1
+Haobo Ma, Wenlin Zhang (2026). Counterexamples to Schreyer, Paulin and Trutschnig's upper bound for extreme-value copulas. Mathesis, version 1. https://doi.org/10.5281/zenodo.25600983
 
 ## Statement progress
 
